@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -155,7 +155,7 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
       <a href="#dresscode">Dress code</a>
       <a href="#consejos"><span class="es">Consejos</span><span class="en">Tips</span></a>
       <a href="#rsvp">RSVP</a>
-      <a href="#alojamiento"><span class="es">Alojamiento</span><span class="en">Where to stay</span></a>
+      <a href="#alojamiento"><span class="es">Reservar Sonesta</span><span class="en">Book Sonesta</span></a>
       <a href="#machupicchu">Machu Picchu</a>
       <a href="#regalos"><span class="es">Regalos</span><span class="en">Gifts</span></a>
     </nav>
@@ -324,8 +324,7 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
   <section id="alojamiento">
     <div class="wrap">
       <div class="sec-head">
-        <h2><span class="es">Alojamiento</span><span class="en">Where to stay</span></h2>
-        <p><span class="es">Cómo reservar en el Sonesta Yucay con la tarifa de la boda.</span><span class="en">How to book the Sonesta Yucay at our wedding rate.</span></p>
+        <h2><span class="es">Cómo reservar en el Sonesta</span><span class="en">How to book in Sonesta</span></h2>
       </div>
       <div class="longread es"><p>Tenemos una tarifa especial en el Hotel Sonesta Posadas del Inca Yucay. Toda reserva debe hacerse por correo a <strong>reservas.sonestayucay@ghlhoteles.com</strong>, escribiendo el código <strong>BODA DANIELLA &amp; LUKE</strong>.</p>
 <h3>Qué incluir en tu correo</h3>
@@ -415,11 +414,11 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
     });
     var mes = document.querySelector(".mes");
     if (mes) mes.textContent = l === "en" ? MES_EN : MES_ES;
-    try { localStorage.setItem("boda-lang", l); } catch (e) {}
+    try { localStorage.setItem("boda-lang-v2", l); } catch (e) {}
   }
   var saved = null;
-  try { saved = localStorage.getItem("boda-lang"); } catch (e) {}
-  setLang(saved || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"));
+  try { saved = localStorage.getItem("boda-lang-v2"); } catch (e) {}
+  setLang(saved === "es" ? "es" : "en");
   document.querySelectorAll("[data-set-lang]").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
   });
