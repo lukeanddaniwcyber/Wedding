@@ -401,6 +401,7 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
 (function () {
   // ===== Datos que puedes cambiar =====
   var CORREO_RSVP = "lukeanddaniw@gmail.com";
+  var WEB3FORMS_KEY = "24cfb6dc-06f7-42a9-8753-a9cb69f4a5e1";
   var MES_ES = "Setiembre 2027";
   var MES_EN = "September 2027";
   // ====================================
@@ -445,15 +446,15 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
     var payload = {};
     data.forEach(function (v, k) { payload[k] = v; });
     ["Machu Picchu (día 9)", "Welcome drinks (día 10)", "Boda (día 11)", "Turismo Cusco (días 12 y 13)"].forEach(function (k) { if (!payload[k]) payload[k] = "No"; });
-    payload._subject = "RSVP boda: " + nombre + " (" + asiste.value + ")";
-    payload._template = "table";
-    payload._captcha = "false";
-    payload._replyto = email;
+    payload.access_key = WEB3FORMS_KEY;
+    payload.subject = "RSVP boda: " + nombre + " (" + asiste.value + ")";
+    payload.from_name = "Web de la boda";
+    payload.replyto = email;
 
     var btn = form.querySelector(".send");
     btn.disabled = true;
     status.textContent = t("Enviando…", "Sending…");
-    fetch("https://formsubmit.co/ajax/" + CORREO_RSVP, {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload)
