@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniella &amp; Luke · Cusco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Forum&family=Montserrat:wght@300;400;500&display=swap">
+<style>
+/* Layout: invitación impresa en tinta negra sobre papel; columna central, líneas finas, línea de tiempo con íconos */
+:root {
+  --paper: #EFEDE8;
+  --card: #F6F4F0;
+  --ink: #1C1B19;
+  --muted: #5F5B55;
+  --rule: #A9A49B;
+  --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --caps: 'Forum', 'Cormorant Garamond', Georgia, serif;
+  --body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.75; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+a { color: var(--ink); }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+[data-lang="en"] .es, [data-lang="es"] .en { display: none !important; }
+.caps { font-family: var(--body); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; font-weight: 400; }
+
+/* barra superior */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: 1px solid rgba(28,27,25,.12); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.top nav { display: flex; gap: 28px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.lang { display: flex; gap: 4px; flex: none; }
+.lang button { background: none; border: 0; color: var(--muted); font: 400 12px var(--body); letter-spacing: .2em; padding: 6px 8px; cursor: pointer; }
+.lang button { display: inline-flex; align-items: center; gap: 6px; }
+.lang .flag { width: 18px; height: 12px; display: block; flex: none; box-shadow: 0 0 0 .5px rgba(28,27,25,.3); }
+.lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 620px) { .top nav { display: none; } }
+
+/* portada */
+.hero { text-align: center; padding-block: 40px 72px; }
+.hero .hero-art { width: min(520px, 92%); height: auto; display: block; margin: 0 auto 18px; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); }
+.hero .monogram { width: min(300px, 80%); height: auto; display: block; margin: 0 auto; }
+.hero h1 { font-family: var(--script); font-size: clamp(64px, 13vw, 128px); line-height: 1.05; margin: 4px 0 18px; }
+.hero .invite { max-width: 34ch; margin: 0 auto; }
+.hero .when { margin-top: 26px; display: grid; gap: 4px; }
+.hero .when .big { font-family: var(--caps); font-size: clamp(26px, 4vw, 34px); letter-spacing: .14em; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--rule); margin: 30px auto 0; }
+.ornament::before, .ornament::after { content: ""; height: 1px; width: 80px; background: var(--rule); }
+.ornament span { width: 6px; height: 6px; border: 1px solid var(--ink); transform: rotate(45deg); }
+.btn { display: inline-block; margin-top: 30px; border: 1px solid var(--ink); color: var(--ink); background: transparent; text-decoration: none; padding: 14px 34px; font: 400 12px var(--body); letter-spacing: .28em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+
+section { padding-block: 72px; border-top: 1px solid rgba(28,27,25,.14); }
+.sec-head { text-align: center; margin-bottom: 44px; }
+.sec-head h2 { font-family: var(--caps); font-size: clamp(30px, 5vw, 42px); letter-spacing: .12em; text-transform: uppercase; }
+.sec-head p { margin: 10px auto 0; max-width: 72ch; color: var(--muted); }
+
+/* línea de tiempo */
+.timeline { list-style: none; margin: 0 auto; padding: 0; max-width: 820px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 40px; bottom: 40px; width: 1px; background: var(--ink); transform: translateX(-.5px); }
+.event { display: grid; grid-template-columns: 1fr 96px 1fr; align-items: start; gap: 0 28px; padding-block: 18px 42px; position: relative; }
+.event .when { text-align: right; padding-top: 22px; }
+.event .when .day { font-family: var(--caps); font-size: 44px; line-height: 1; display: block; }
+.event .when .time { display: block; margin-top: 8px; }
+.event .icon { width: 96px; height: 96px; background: var(--paper); display: grid; place-items: center; position: relative; z-index: 1; }
+.event .icon svg { width: 72px; height: 72px; }
+.event .what { padding-top: 18px; min-width: 0; }
+.event h3 { font-family: var(--caps); font-size: 28px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.event .where { margin: 4px 0 10px; }
+.event p { margin: 0 0 8px; }
+.event .tag { display: inline-block; border: 1px solid var(--rule); padding: 2px 10px; margin: 2px 6px 6px 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.event .map { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; text-underline-offset: 5px; }
+@media (max-width: 700px) {
+  .timeline::before { left: 36px; }
+  .event { grid-template-columns: 72px 1fr; gap: 0 18px; }
+  .event .icon { width: 72px; height: 72px; grid-row: 1 / span 2; }
+  .event .icon svg { width: 54px; height: 54px; }
+  .event .when { text-align: left; padding-top: 6px; }
+  .event .when .day { font-size: 34px; }
+  .event .when .time { display: inline; margin: 0 0 0 10px; }
+  .event .what { grid-column: 2; padding-top: 6px; }
+}
+
+/* dress code */
+.dress { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 40px; text-align: center; max-width: 760px; margin: 0 auto; }
+.dress .sep { background: var(--rule); }
+.dress h3 { font-family: var(--caps); font-size: 30px; letter-spacing: .1em; text-transform: uppercase; margin: 8px 0 10px; }
+.dress p { margin: 0 auto; max-width: 32ch; color: var(--muted); }
+@media (max-width: 640px) { .dress { grid-template-columns: 1fr; gap: 28px; } .dress .sep { height: 1px; width: 80px; margin: 0 auto; } }
+
+/* consejos */
+.tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: center; }
+.tips h3 { font-family: var(--caps); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.tips p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .tips { grid-template-columns: 1fr; gap: 30px; } }
+
+/* RSVP */
+form { max-width: 620px; margin: 0 auto; display: grid; gap: 26px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 4px; min-width: 0; }
+label.lbl, legend { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); font-weight: 400; padding: 0; }
+input[type="text"], input[type="email"], input[type="number"], textarea { font: 300 16px var(--body); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 8px 2px; width: 100%; border-radius: 0; }
+textarea { border: 1px solid var(--ink); padding: 10px 12px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 1px 0 0 var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.choice > span { display: inline-block; padding: 10px 18px; border: 1px solid var(--rule); cursor: pointer; font-size: 14px; transition: background .15s, color .15s; }
+.choice input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.choice input:focus-visible + span { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.submit-row { text-align: center; }
+.submit-row .btn { margin-top: 6px; background: var(--ink); color: var(--paper); }
+.submit-row .btn:hover { background: transparent; color: var(--ink); }
+.btn:disabled { opacity: .55; cursor: wait; }
+.status { margin: 12px 0 0; text-align: center; font-weight: 400; min-height: 1.75em; }
+.status.err { color: #8A2A1E; }
+
+.event .adults { font-style: italic; font-family: var(--caps); font-size: 18px; line-height: 1.5; margin-top: 6px; }
+.nowhite { text-align: center; margin: 36px auto 0; font-weight: 400; letter-spacing: .04em; }
+.sec-head p + p { margin-top: 4px; }
+.longread { max-width: 66ch; margin: 0 auto; }
+.longread h3 { font-family: var(--caps); font-size: 24px; letter-spacing: .12em; text-transform: uppercase; margin: 40px 0 12px; }
+.longread p { margin: 0 0 14px; }
+.longread ul { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; }
+.longread strong { font-weight: 500; }
+.accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; margin: 8px auto 0; }
+.acct { border: 1px solid var(--rule); padding: 22px 24px; background: var(--card); min-width: 0; }
+.acct dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0 0; }
+.acct dt { color: var(--muted); font-size: 13px; }
+.acct dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 400; overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 640px) { .accounts { grid-template-columns: 1fr; } }
+footer { text-align: center; border-top: 1px solid rgba(28,27,25,.14); }
+footer .wrap { padding-block: 48px 60px; }
+footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <nav aria-label="Secciones" class="caps">
+      <a href="#itinerario"><span class="es">Itinerario</span><span class="en">Schedule</span></a>
+      <a href="#dresscode">Dress code</a>
+      <a href="#consejos"><span class="es">Consejos</span><span class="en">Tips</span></a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#alojamiento"><span class="es">Alojamiento</span><span class="en">Where to stay</span></a>
+      <a href="#machupicchu">Machu Picchu</a>
+      <a href="#regalos"><span class="es">Regalos</span><span class="en">Gifts</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#D91023"/><rect x="2" width="1" height="2" fill="#D91023"/></svg>ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="hero-art" src="capilla-acuarela.jpg" alt="Acuarela de la capilla del Hotel Sonesta Yucay" width="1000" height="811">
+    <h1>Daniella &amp; Luke</h1>
+    <p class="invite caps"><span class="es">Tienen el gusto de invitarte a celebrar su matrimonio</span><span class="en">Request the pleasure of your company as they celebrate their marriage</span></p>
+    <div class="when">
+      <div class="big"><span class="es">10 · 11</span><span class="en">10th · 11th</span></div>
+      <div class="caps mes"></div>
+      <div class="caps">Valle Sagrado · Cusco · Perú</div>
+    </div>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <a class="btn" href="#rsvp"><span class="es">Confirmar asistencia</span><span class="en">RSVP</span></a>
+  </div>
+</header>
+
+<main>
+  <section id="itinerario">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="es">Itinerario</span><span class="en">Schedule</span></h2>
+        <p><span class="es">Unos días para celebrar juntos en el Valle Sagrado y Cusco.</span><span class="en">A few days to celebrate together in the Sacred Valley and Cusco.</span></p>
+      </div>
+      <ol class="timeline">
+        <li class="event">
+          <div class="when"><span class="day"><span class="es">9 de setiembre</span><span class="en">9th</span></span><span class="time caps"><span class="es">Opcional</span><span class="en">Optional</span></span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#1C1B19" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 52 L18 30 L24 36 L34 14 C38 10 42 12 44 18 L52 34 L60 52 Z"/><path d="M34 14 L36 26 L44 18"/><path d="M14 52 v-5 h6 v5 M24 52 v-7 h7 v7 M35 52 v-5 h6 v5"/><path d="M2 56 H62"/></svg>
+          </div>
+          <div class="what">
+            <h3>Machu Picchu</h3>
+            <p><span class="es">Vamos a hacer un grupo de WhatsApp con las personas que quieran ir para coordinar los detalles.</span><span class="en">We'll set up a WhatsApp group with everyone who'd like to go, so that we can iron out the details.</span></p>
+            <p><span class="es">Al final de la página hay un apartado con más información. Cualquier duda, estamos felices de responder.</span><span class="en">There's a section with more information at the end of this page. Any questions, we're happy to help.</span></p>
+            <a class="map" href="#machupicchu"><span class="es">Ver información</span><span class="en">Read more</span></a>
+          </div>
+        </li>
+        <li class="event">
+          <div class="when"><span class="day"><span class="es">10 de setiembre</span><span class="en">10th</span></span><span class="time caps">1:00 pm</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#1C1B19" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12 H52 L32 34 Z"/><path d="M32 34 V54 M22 56 H42"/><path d="M18 18 H46"/><circle cx="44" cy="10" r="4"/><path d="M41 13 L36 20"/></svg>
+          </div>
+          <div class="what">
+            <h3>Welcome drinks</h3>
+            <div class="where caps">Mountain View Experience · Maras</div>
+            <p><span class="es">Brindamos y almorzamos pizzas juntos con vista al Valle Sagrado.</span><span class="en">Drinks and a pizza lunch together, overlooking the Sacred Valley.</span></p>
+            <p>
+              <span class="tag"><span class="es">Pizzas · USD 30 por persona</span><span class="en">Pizza · USD 30 per person</span></span>
+              <span class="tag"><span class="es">Movilidad por cuenta propia</span><span class="en">Own transport</span></span>
+            </p>
+            <p><span class="es">Desde el Valle Sagrado son aproximadamente 25 minutos en auto.</span><span class="en">It's about a 25-minute drive from the Sacred Valley.</span></p>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mountain+View+Experience+Maras+Cusco" target="_blank" rel="noopener"><span class="es">Ver mapa</span><span class="en">View map</span></a>
+          </div>
+        </li>
+        <li class="event">
+          <div class="when"><span class="day"><span class="es">11 de setiembre</span><span class="en">11th</span></span><span class="time caps">11:00 am</span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#1C1B19" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 56 L12 22 H22 L24 56"/><path d="M40 56 L42 22 H52 L56 56"/><path d="M6 22 L10 16 H24 L26 22 M38 22 L40 16 H54 L58 22"/><path d="M16 34 v-4 a1 1 0 0 1 2 0 v4 M46 34 v-4 a1 1 0 0 1 2 0 v4"/><path d="M23 56 V32 C28 28 36 28 41 32 V56"/><path d="M27 56 V46 A5 5 0 0 1 37 46 V56"/><path d="M32 24 V30 M30 26 H34"/><path d="M4 56 H60"/></svg>
+          </div>
+          <div class="what">
+            <h3><span class="es">Matrimonio</span><span class="en">The wedding</span></h3>
+            <div class="where caps">Hotel Sonesta Posadas del Inca · Yucay</div>
+            <p><span class="es">La ceremonia es en la capilla del hotel a las 11:00 am. Después celebramos juntos el resto del día.</span><span class="en">The ceremony takes place in the hotel chapel at 11:00 am, followed by a celebration for the rest of the day.</span></p>
+            <p><span class="es">Te pedimos llegar unos 20 minutos antes.</span><span class="en">Please arrive about 20 minutes early.</span></p>
+            <p class="adults"><span class="es">Queremos mucho a sus pequeños, pero la ceremonia y la fiesta serán solo para adultos. ¡Esperamos que disfruten de una noche para ustedes!</span><span class="en">While we love your little ones, our ceremony and celebration will be adults only. We hope you enjoy a well-deserved night off!</span></p>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sonesta+Posadas+del+Inca+Yucay" target="_blank" rel="noopener"><span class="es">Ver mapa</span><span class="en">View map</span></a>
+          </div>
+        </li>
+        <li class="event">
+          <div class="when"><span class="day"><span class="es">12 y 13 de setiembre</span><span class="en">12th &amp; 13th</span></span><span class="time caps"><span class="es">Opcional</span><span class="en">Optional</span></span></div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#1C1B19" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 56 H60"/><path d="M8 56 V44 L14 40 L22 42 L24 50 L20 56"/><path d="M24 50 L22 42 L28 36 L38 38 L40 46 L34 52 L26 52 Z"/><path d="M40 46 L38 38 L46 34 L54 38 L56 46 L50 50 Z"/><path d="M34 52 L40 46 L50 50 L52 56"/><path d="M8 44 L10 34 L20 30 L28 36"/><path d="M20 30 L24 22 L36 20 L46 26 L46 34"/><path d="M36 20 L38 38"/></svg>
+          </div>
+          <div class="what">
+            <h3><span class="es">Turismo en Cusco</span><span class="en">Exploring Cusco</span></h3>
+            <div class="where caps"><span class="es">Ciudad del Cusco</span><span class="en">Cusco city</span></div>
+            <p><span class="es">Después de la boda, quienes quieran pueden quedarse a recorrer la ciudad del Cusco con nosotros: la Plaza de Armas, San Blas, Sacsayhuamán y sus calles de piedra inca.</span><span class="en">After the wedding, anyone who'd like can stay and explore Cusco with us: the Plaza de Armas, San Blas, Sacsayhuamán and its Inca stone streets.</span></p>
+            <p><span class="es">Nosotros nos iremos a Cusco en la tarde del 12.</span><span class="en">We'll be heading to Cusco on the afternoon of the 12th.</span></p>
+            <p><span class="es">Los vuelos a Lima salen desde el aeropuerto de Cusco, así que es una buena forma de cerrar el viaje.</span><span class="en">Flights to Lima leave from Cusco airport, so it's an easy way to end the trip.</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="dresscode">
+    <div class="wrap">
+      <div class="sec-head"><h2>Dress code</h2></div>
+      <div class="dress">
+        <div>
+          <div class="caps"><span class="es">10 de setiembre · Welcome drinks</span><span class="en">10th · Welcome drinks</span></div>
+          <h3>Cocktail boho</h3>
+          <p><span class="es">Relajado: telas livianas, colores tierra, sombrero si quieres. Lleva algo abrigado para la tarde.</span><span class="en">Relaxed: light fabrics, earthy tones, a hat if you like. Bring a warm layer for the afternoon.</span></p>
+        </div>
+        <div class="sep" aria-hidden="true"></div>
+        <div>
+          <div class="caps"><span class="es">11 de setiembre · Matrimonio</span><span class="en">11th · Wedding</span></div>
+          <h3>Formal</h3>
+          <p><span class="es">Traje para ellos y vestido largo para ellas. La ceremonia es de día, en la capilla y los jardines del hotel.</span><span class="en">Suits for him and floor-length gowns for her. It's a daytime ceremony in the hotel chapel and gardens.</span></p>
+        </div>
+      </div>
+      <p class="nowhite"><span class="es">Para ellas: por favor no usar blanco ninguno de los dos días.</span><span class="en">Ladies: please avoid wearing white on both days.</span></p>
+    </div>
+  </section>
+
+  <section id="consejos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="es">Antes de viajar</span><span class="en">Before you travel</span></h2>
+        <p><span class="es">Cusco está a 3&nbsp;399&nbsp;metros sobre el nivel del mar.</span><span class="en">Cusco sits at 3,399&nbsp;metres above sea level.</span></p>
+        <p><span class="es">El Valle Sagrado, donde será la boda, está a unos 2&nbsp;850&nbsp;metros.</span><span class="en">The Sacred Valley, where the wedding will be, sits at about 2,850&nbsp;metres.</span></p>
+      </div>
+      <div class="tips">
+        <div><h3><span class="es">La altura</span><span class="en">Altitude</span></h3><p><span class="es">Recomendamos volar a Cusco e ir directo desde el aeropuerto al Valle Sagrado, que está más bajo y es más fácil para aclimatarse. Llega uno o dos días antes, toma mucha agua y mate de coca, y ve con calma el primer día.</span><span class="en">We recommend flying into Cusco and heading straight from the airport to the Sacred Valley, which is lower and easier to acclimatise in. Arrive a day or two early, drink plenty of water and coca tea, and take it easy on day one.</span></p></div>
+        <div><h3><span class="es">El clima</span><span class="en">Weather</span></h3><p><span class="es">Vestirse en capas es clave. Las noches son frías y durante el día también puede refrescar, así que trae algo abrigado además de protector solar.</span><span class="en">Dressing in layers is key. Nights are cold and it can be chilly during the day too, so bring warm clothes as well as sunscreen.</span></p></div>
+        <div><h3><span class="es">Dónde quedarse</span><span class="en">Where to stay</span></h3><p><span class="es">Recomendamos quedarse en el Hotel Sonesta Yucay la noche anterior y la noche del matrimonio. Hay una tarifa especial para nuestros invitados: los detalles para reservar están <a href="#alojamiento">más abajo</a>. Si no, cualquier hotel del Valle Sagrado queda cerca de Maras, de Yucay y del tren a Machu Picchu en Ollantaytambo.</span><span class="en">It may be worth staying at the Sonesta Hotel in Yucay the night before and the night of the wedding. There's a special rate for our guests: booking details are <a href="#alojamiento">further down</a>. Otherwise, any hotel in the Sacred Valley is close to Maras, Yucay and the Machu Picchu train in Ollantaytambo.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>RSVP</h2>
+        <p><span class="es">Cuéntanos si vienes y a qué planes te sumas.</span><span class="en">Let us know if you're coming and which plans you'll join.</span></p>
+      </div>
+      <form id="rsvp-form" novalidate>
+        <div class="row2">
+          <div class="field"><label class="lbl" for="f-nombre"><span class="es">Nombre y apellido</span><span class="en">Full name</span></label><input id="f-nombre" name="Nombre" type="text" required autocomplete="name"></div>
+          <div class="field"><label class="lbl" for="f-email">Email</label><input id="f-email" name="Email" type="email" required autocomplete="email"></div>
+        </div>
+        <fieldset>
+          <legend><span class="es">¿Vienes a la boda?</span><span class="en">Will you attend?</span></legend>
+          <div class="choices">
+            <label class="choice"><input id="f-asiste-si" type="radio" name="Asiste" value="Sí" required><span><span class="es">Sí, ahí estaré</span><span class="en">Joyfully accepts</span></span></label>
+            <label class="choice"><input id="f-asiste-no" type="radio" name="Asiste" value="No"><span><span class="es">No podré ir</span><span class="en">Regretfully declines</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="es">¿A qué planes te sumas?</span><span class="en">Which plans will you join?</span></legend>
+          <div class="choices">
+            <label class="choice"><input id="f-mp" type="checkbox" name="Machu Picchu (día 9)" value="Sí"><span><span class="es">9 de setiembre · Machu Picchu</span><span class="en">9th · Machu Picchu</span></span></label>
+            <label class="choice"><input id="f-wd" type="checkbox" name="Welcome drinks (día 10)" value="Sí"><span><span class="es">10 de setiembre · Welcome drinks</span><span class="en">10th · Welcome drinks</span></span></label>
+            <label class="choice"><input id="f-boda" type="checkbox" name="Boda (día 11)" value="Sí" checked><span><span class="es">11 de setiembre · Matrimonio</span><span class="en">11th · Wedding</span></span></label>
+            <label class="choice"><input id="f-cusco" type="checkbox" name="Turismo Cusco (días 12 y 13)" value="Sí"><span><span class="es">12 y 13 de setiembre · Cusco</span><span class="en">12th &amp; 13th · Cusco</span></span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label class="lbl" for="f-dieta"><span class="es">Alergias o restricciones alimentarias</span><span class="en">Allergies or dietary needs</span></label><input id="f-dieta" name="Restricciones" type="text"></div>
+        <div class="field"><label class="lbl" for="f-msg"><span class="es">Mensaje para los novios (opcional)</span><span class="en">A note for the couple (optional)</span></label><textarea id="f-msg" name="Mensaje" rows="3"></textarea></div>
+        <div class="submit-row">
+          <button class="btn send" type="submit"><span class="es">Enviar respuesta</span><span class="en">Send RSVP</span></button>
+          <p class="status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="alojamiento">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="es">Alojamiento</span><span class="en">Where to stay</span></h2>
+        <p><span class="es">Cómo reservar en el Sonesta Yucay con la tarifa de la boda.</span><span class="en">How to book the Sonesta Yucay at our wedding rate.</span></p>
+      </div>
+      <div class="longread es"><p>Tenemos una tarifa especial en el Hotel Sonesta Posadas del Inca Yucay. Toda reserva debe hacerse por correo a <strong>reservas.sonestayucay@ghlhoteles.com</strong>, escribiendo el código <strong>BODA DANIELLA &amp; LUKE</strong>.</p>
+<h3>Qué incluir en tu correo</h3>
+<ul><li>Fecha de check in y fecha de check out.</li><li>Tipo de habitación: estándar doble, estándar matrimonial, superior matrimonial, superior doble, superior cuádruple, etc.</li><li>Cantidad de personas que ocuparán la habitación y el nombre completo de cada una.</li></ul></div>
+      <div class="longread en"><p>We have a special rate at the Sonesta Posadas del Inca Hotel in Yucay. All bookings must be made by email to <strong>reservas.sonestayucay@ghlhoteles.com</strong>, quoting the code <strong>BODA DANIELLA &amp; LUKE</strong>.</p>
+<h3>What to include in your email</h3>
+<ul><li>Check-in and check-out dates.</li><li>Room type: standard double, standard queen, superior queen, superior double, superior quadruple, etc.</li><li>Number of people staying in the room and each person's full name.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="machupicchu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Machu Picchu</h2>
+        <p><span class="es">Toda la información para el 9 de setiembre. Cualquier duda, estamos felices de responder.</span><span class="en">Everything you need for the 9th. Any questions, we're happy to help.</span></p>
+      </div>
+      <div class="longread es"><p>Setiembre es una época excelente para visitarlo y sería lindo ir en grupo.</p>
+<h3>Cómo llegar</h3>
+<p>Hay dos formas principales de llegar a Machu Picchu:</p>
+<p><strong>(1) Por el pueblo de Aguas Calientes, al pie de la montaña</strong></p>
+<ul><li>Normalmente se toma un tren panorámico a Aguas Calientes desde Ollantaytambo (en el Valle Sagrado) o desde la ciudad del Cusco.</li><li>Desde Aguas Calientes se sube en bus (30 minutos) o caminando (90 minutos) hasta Machu Picchu.</li></ul>
+<p><strong>(2) Caminando</strong></p>
+<ul><li>Hay varias opciones: caminatas de 1 día que se unen al tramo final del Camino Inca, y caminatas de varios días que pueden durar hasta 9 días.</li><li>El Camino Inca es espectacular, pero también están Salkantay, Lares, Inca Jungle y Choquequirao.</li><li>El Camino Inca entra por la Puerta del Sol. Las demás rutas suelen terminar en Aguas Calientes.</li><li>Si eliges el Camino Inca, es poco probable que podamos coordinar para encontrarnos arriba. En ese caso, intentemos vernos abajo en Aguas Calientes para cenar.</li></ul>
+<h3>Nuestro plan para ese día</h3>
+<p>Por supuesto, siéntete libre de organizar tu propio viaje, pero si prefieres acompañarnos, nosotros vamos a hacer la opción más tranquila. Saldremos de Yucay a eso de las 6:45 am en taxi a Ollantaytambo (30 min), tomaremos el tren desde ahí (90 min) y llegaremos a Aguas Calientes cerca de las 9:15 am. Desde ahí tomaremos el bus a Machu Picchu (30 min) para entrar alrededor de las 11 am. La idea es comer algo en Aguas Calientes hacia las 3 pm y tomar el tren de vuelta a Ollantaytambo cerca de las 5 pm.</p>
+<h3>Circuitos y entradas</h3>
+<p>Machu Picchu se organiza en tres circuitos principales divididos en 10 subrutas, de un solo sentido y sin poder volver atrás. Hay que reservar un circuito y un horario específicos con anticipación en el portal oficial de Machu Picchu. La mayoría de los circuitos duran entre 2 y 3 horas; algunos incluyen subir una montaña, como Huayna Picchu o la Gran Caverna, y duran más bien entre 4 y 6 horas. Nosotros vamos a hacer uno de los circuitos cortos.</p>
+<p>Las entradas a Machu Picchu salen a la venta el 15 de diciembre. Probablemente compremos algunas ese mismo día y hagamos una segunda ronda en algún momento de enero, para conseguir lugar en los mejores circuitos. Avísanos si te interesa (necesitaremos tu número de pasaporte). Si prefieres comprar tus entradas más adelante, no hay problema, pero conviene estar atento a la disponibilidad. Sería lindo armar un par de reservas grupales, que son de máximo 10 personas por grupo. Una vez que tienes tu horario y circuito asignados, no se pueden cambiar ni modificar. Es recomendable comprar los pasajes de tren poco después de tener la entrada, y al menos 4 meses antes del viaje. El viaje en tren es precioso, y compartiremos nuestros horarios apenas los compremos.</p>
+<h3>Guía de precios</h3>
+<ul><li><strong>Sin caminata:</strong> en total, cerca de USD 160 a 240 por persona. Detalle: taxi Yucay–Ollantaytambo (USD 25 por tramo, probablemente compartido); tren ida y vuelta Ollantaytambo–Aguas Calientes (USD 75 a 145, los trenes más caros son increíbles); bus ida y vuelta Aguas Calientes–Machu Picchu (USD 24); entrada a Machu Picchu (USD 47).</li><li><strong>Con caminata:</strong> el precio varía mucho, pero una caminata de 1 día sola probablemente cueste al menos USD 350.</li></ul></div>
+      <div class="longread en"><p>September is a great time to visit and it would be great to get a group of us going.</p>
+<h3>How to get there</h3>
+<p>There are two main ways to get to Machu Picchu:</p>
+<p><strong>(1) Via the town of Aguas Calientes in the foothills</strong></p>
+<ul><li>Typically requiring a scenic train to Aguas Calientes from either Ollantaytambo (in the Sacred Valley) or Cusco city.</li><li>Then from Aguas Calientes it is either a 30-minute bus up, or a 90-minute hike up to Machu Picchu.</li></ul>
+<p><strong>(2) Hiking</strong></p>
+<ul><li>If planning to hike there are multiple options including 1-day hikes that join for the final stretch of the Inca Trail and multi-day hikes that can take up to 9 days.</li><li>The Inca Trail is meant to be stunning, but there are other options including the Salkantay, Lares, Inca Jungle and Choquequirao.</li><li>The Inca Trail enters via the Sun Gate. Other treks typically finish in Aguas Calientes.</li><li>If you choose to hike the Inca Trail, it is unlikely we will be able to co-ordinate meeting you up at the top. So instead we can try to aim to see you back down in Aguas Calientes for dinner.</li></ul>
+<h3>Our plan for the day</h3>
+<p>Now obviously feel free to organise your own trip to Machu Picchu, but if you'd prefer to join us two on the day we will be taking the slightly lazier option. We'll be leaving Yucay about 6:45am and travelling to Ollantaytambo by taxi (30 mins), jumping on a train from there (90 mins), and arriving in Aguas Calientes by about 9:15am. From here we will aim to catch a bus up to Machu Picchu (30 mins), and likely looking to enter the site about 11am. We will aim to have some food back down in Aguas Calientes for about 3pm before jumping on a train back to Ollantaytambo circa 5pm.</p>
+<h3>Circuits and tickets</h3>
+<p>Machu Picchu is organised into three main visitor circuits split across 10 total sub-routes with strict one-way entry and no backtracking. You have to book a specific circuit and time slot in advance via the official Machu Picchu portal. Most circuits take 2 to 3 hours; though there are some that include a mountain climb such as to Huayna Picchu and the Great Cavern which take more like 4 to 6 hours. We'll be going for one of the shorter circuits ourselves.</p>
+<p>Tickets for Machu Picchu entrance become available on 15th December. We'll probably be booking a few tickets on the 15th and will likely do a 2nd round in January some time. This will hopefully mean we can get people onto some of the better circuits, so let us know if you're keen (we'll need your passport number), and don't worry if you just want to book your own tickets later down the line, but worth keeping your eye on the availability. Would be nice if we can try get a couple of group bookings together, they max out at 10 people per group. Once you have your designated entrance time and circuit this cannot be exchanged or amended. It's sensible to book the train tickets soon after you have your Machu Picchu entrance ticket and at least 4 months prior to the trip. The train ride is beautiful and we'll be sharing our own specific travel times as soon as we purchase them.</p>
+<h3>Price guide</h3>
+<ul><li><strong>Non-hikers:</strong> total price circa USD $160–$240 per person. Breakdown: Yucay to Ollantaytambo ($25 taxi each way, likely shared); return train Ollantaytambo to Aguas Calientes ($75–$145, the more expensive trains are pretty epic); return bus from Aguas Calientes to Machu Picchu ($24); entrance to Machu Picchu ($47).</li><li><strong>Hikers:</strong> if you choose to hike the price is very variable but a 1-day hike alone will likely cost you at least $350.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="regalos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="es">Regalos</span><span class="en">Gifts</span></h2>
+        <p><span class="es">Para nosotros, el mejor regalo es poder celebrar este día tan especial contigo. Si aun así quieres hacernos un pequeño regalo, abajo están los datos de nuestro fondo de luna de miel. ¡Gracias por acompañarnos a celebrar nuestro matrimonio!</span><span class="en">For us, the best gift is to be able to celebrate this special day with you. If you still want to give us a small gift then we have provided the details for our honeymoon fund below. Thank you for joining us in celebrating our wedding!</span></p>
+        <button class="btn" type="button" id="gift-toggle" aria-expanded="false" aria-controls="gift-details"><span class="es">Ver datos para regalos</span><span class="en">See gift details</span></button>
+      </div>
+      <div class="accounts" id="gift-details" hidden>
+        <div class="acct"><div class="caps">Perú · BCP · Soles</div><dl><dt><span class="es">Cuenta</span><span class="en">Account</span></dt><dd>19437444700028</dd><dt>CCI</dt><dd>00219413744470002890</dd><dt><span class="es">Titular</span><span class="en">Name</span></dt><dd>Daniella Marcionelli Ostolaza</dd></dl></div>
+        <div class="acct"><div class="caps">Perú · BCP · <span class="es">Dólares</span><span class="en">US Dollars</span></div><dl><dt><span class="es">Cuenta</span><span class="en">Account</span></dt><dd>19199719060120</dd><dt>CCI</dt><dd>00219119971906012059</dd><dt><span class="es">Titular</span><span class="en">Name</span></dt><dd>Daniella Marcionelli Ostolaza</dd></dl></div>
+        <div class="acct"><div class="caps">Australia · Commonwealth Bank</div><dl><dt>BSB</dt><dd>067 872</dd><dt><span class="es">Cuenta</span><span class="en">Account</span></dt><dd>2364 8738</dd></dl></div>
+        <div class="acct"><div class="caps">UK · Monzo Bank</div><dl><dt><span class="es">Titular</span><span class="en">Name</span></dt><dd>Luke McMaster</dd><dt><span class="es">Cuenta</span><span class="en">Account number</span></dt><dd>96061885</dd><dt>Sort code</dt><dd>04-00-04</dd></dl></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="names">Daniella &amp; Luke</div>
+    <p class="caps">Valle Sagrado · Cusco · Perú</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ===== Datos que puedes cambiar =====
+  var CORREO_RSVP = "lukeanddaniw@gmail.com";
+  var MES_ES = "Setiembre 2027";
+  var MES_EN = "September 2027";
+  // ====================================
+
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    root.lang = l;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l ? "true" : "false");
+    });
+    var mes = document.querySelector(".mes");
+    if (mes) mes.textContent = l === "en" ? MES_EN : MES_ES;
+    try { localStorage.setItem("boda-lang", l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("boda-lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"));
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+  });
+
+  var gt = document.getElementById("gift-toggle"), gd = document.getElementById("gift-details");
+  gt.addEventListener("click", function () { gd.hidden = !gd.hidden; gt.setAttribute("aria-expanded", gd.hidden ? "false" : "true"); });
+
+  var form = document.getElementById("rsvp-form");
+  var status = document.getElementById("f-status");
+  function t(es, en) { return root.getAttribute("data-lang") === "en" ? en : es; }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.className = "status";
+    var nombre = form.querySelector("#f-nombre").value.trim();
+    var email = form.querySelector("#f-email").value.trim();
+    var asiste = form.querySelector("input[name='Asiste']:checked");
+    if (!nombre || !email || !asiste) {
+      status.className = "status err";
+      status.textContent = t("Completa tu nombre, tu email y si vienes o no.", "Please fill in your name, email and whether you're coming.");
+      return;
+    }
+    var data = new FormData(form);
+    var payload = {};
+    data.forEach(function (v, k) { payload[k] = v; });
+    ["Machu Picchu (día 9)", "Welcome drinks (día 10)", "Boda (día 11)", "Turismo Cusco (días 12 y 13)"].forEach(function (k) { if (!payload[k]) payload[k] = "No"; });
+    payload._subject = "RSVP boda: " + nombre + " (" + asiste.value + ")";
+    payload._template = "table";
+    payload._captcha = "false";
+    payload._replyto = email;
+
+    var btn = form.querySelector(".send");
+    btn.disabled = true;
+    status.textContent = t("Enviando…", "Sending…");
+    fetch("https://formsubmit.co/ajax/" + CORREO_RSVP, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || String(res.j.success) === "false") throw new Error(res.j.message || "error");
+        form.reset();
+        status.className = "status ok";
+        status.textContent = asiste.value === "Sí"
+          ? t("¡Gracias! Recibimos tu respuesta. Nos vemos en Cusco.", "Thank you! We got your RSVP. See you in Cusco.")
+          : t("Gracias por avisarnos. Te vamos a extrañar.", "Thanks for letting us know. We'll miss you.");
+      })
+      .catch(function () {
+        status.className = "status err";
+        status.textContent = t("No se pudo enviar. Inténtalo de nuevo o escríbenos a ", "We couldn't send it. Please try again or email us at ") + CORREO_RSVP;
+      })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
