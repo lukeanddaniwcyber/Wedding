@@ -354,6 +354,7 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
 <p>Machu Picchu se organiza en tres circuitos principales divididos en 10 subrutas, de un solo sentido y sin poder volver atrás. Hay que reservar un circuito y un horario específicos con anticipación en el portal oficial de Machu Picchu. La mayoría de los circuitos duran entre 2 y 3 horas; algunos incluyen subir una montaña, como Huayna Picchu o la Gran Caverna, y duran más bien entre 4 y 6 horas. Nosotros vamos a hacer uno de los circuitos cortos.</p>
 <p>Las entradas a Machu Picchu salen a la venta el 15 de diciembre. Probablemente compremos algunas ese mismo día y hagamos una segunda ronda en algún momento de enero, para conseguir lugar en los mejores circuitos. Avísanos si te interesa (necesitaremos tu número de pasaporte). Si prefieres comprar tus entradas más adelante, no hay problema, pero conviene estar atento a la disponibilidad. Sería lindo armar un par de reservas grupales, que son de máximo 10 personas por grupo. Una vez que tienes tu horario y circuito asignados, no se pueden cambiar ni modificar. Es recomendable comprar los pasajes de tren poco después de tener la entrada, y al menos 4 meses antes del viaje. El viaje en tren es precioso, y compartiremos nuestros horarios apenas los compremos.</p>
 <h3>Guía de precios</h3>
+<p><strong>Importante para peruanos:</strong> los precios de abajo son los de extranjeros. Para peruanos los precios varían y son más baratos, sobre todo la entrada a Machu Picchu y algunos trenes.</p>
 <ul><li><strong>Sin caminata:</strong> en total, cerca de USD 160 a 240 por persona. Detalle: taxi Yucay–Ollantaytambo (USD 25 por tramo, probablemente compartido); tren ida y vuelta Ollantaytambo–Aguas Calientes (USD 75 a 145, los trenes más caros son increíbles); bus ida y vuelta Aguas Calientes–Machu Picchu (USD 24); entrada a Machu Picchu (USD 47).</li><li><strong>Con caminata:</strong> el precio varía mucho, pero una caminata de 1 día sola probablemente cueste al menos USD 350.</li></ul></div>
       <div class="longread en"><p>September is a great time to visit and it would be great to get a group of us going.</p>
 <h3>How to get there</h3>
@@ -401,6 +402,7 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
   // ===== Datos que puedes cambiar =====
   var CORREO_RSVP = "lukeanddaniw@gmail.com";
   var WEB3FORMS_KEY = "24cfb6dc-06f7-42a9-8753-a9cb69f4a5e1";
+  var SHEETS_URL = "https://script.google.com/macros/s/AKfycbzwbpzYODkXx7gzpQaVjyLs8zfukqmackxLenpaXmiwyYogj0WL_JdEWqZ8pTBJHNNPlw/exec";
   var MES_ES = "Setiembre 2027";
   var MES_EN = "September 2027";
   // ====================================
@@ -453,6 +455,9 @@ footer .names { font-family: var(--script); font-size: 54px; line-height: 1.1; }
     var btn = form.querySelector(".send");
     btn.disabled = true;
     status.textContent = t("Enviando…", "Sending…");
+    try {
+      fetch(SHEETS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(function () {});
+    } catch (e) {}
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
